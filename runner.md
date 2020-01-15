@@ -10,11 +10,13 @@ package server{
 	UploadProject --> CommandRunner
 }
 
-CommandRunner *-- ProjectWorkspace
+ProcessRunner *-- ProjectWorkspace
 
 ProjectWorkspace ..> runner
 
 class ProjectWorkspace{
+    _f_output
+    _workdir
 	init()
 	find_project_requirements()
 	install_requirements()
@@ -31,8 +33,7 @@ class runner{
 	command
 }
 
-ProcessRunner --> runner : start process
-DockerRunner --> runner : start docker container
+DockerRunner ..> runner : start docker container
 
 ProcessRunner o-- IOLoop
 DockerRunner o-- IOLoop
@@ -41,19 +42,24 @@ ProcessRunner --|> CommandRunner
 DockerRunner --|> CommandRunner
 CommandRunner o-- SpiderSetting
 
-class CommandRunner{
-	constructor(eggf, workdir=None, settings=None)
-	-prepare()
-	list() : Future
-	crawl() : Future
+interface CommandRunner{
+	constructor(eggf, workdir=None)
+	list() : Future<list>
+	crawl(spider_settings) : Future<CrawlResult>
+	settings_module() : Future<str>
 	kill()
 	clear()
 }
 
-runner --> SpiderSetting
 
 package scrapy{
 	execute <-- runner
 	Settings <-- runner
 }
+
+package runner{
+	class runner
+}
 @enduml
+
+![](runner.png)
