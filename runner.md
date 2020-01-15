@@ -10,7 +10,7 @@ package server{
 	UploadProject --> CommandRunner
 }
 
-ProcessRunner *-- ProjectWorkspace
+VenvRunner *-- ProjectWorkspace
 
 ProjectWorkspace ..> runner
 
@@ -35,10 +35,10 @@ class runner{
 
 DockerRunner ..> runner : start docker container
 
-ProcessRunner o-- IOLoop
+VenvRunner o-- IOLoop
 DockerRunner o-- IOLoop
 
-ProcessRunner --|> CommandRunner 
+VenvRunner --|> CommandRunner 
 DockerRunner --|> CommandRunner
 CommandRunner o-- SpiderSetting
 
@@ -49,6 +49,11 @@ interface CommandRunner{
 	settings_module() : Future<str>
 	kill()
 	clear()
+}
+
+class VenvRunner
+{
+	- prepare()
 }
 
 
