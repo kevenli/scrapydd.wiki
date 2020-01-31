@@ -1,6 +1,10 @@
-## 0.7.0
+## 0.7.1
 
-1. Multi-tenant features.
+1. Multi-tenant.
+
+## 0.7.2
+
+1. Spider plugin: modify settings online, include MIDDLEWARE dicts.
 
 
 
