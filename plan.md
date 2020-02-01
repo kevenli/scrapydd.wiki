@@ -14,3 +14,7 @@
     1. Default enable ssl, http port bind only on 127.0.0.1 (easy to make reverse proxy to add ssl support to wider use)
     2. Default require agent registering.
     3. default no user register open.
+
+
+Other features:
+* add target field to spider, and config multi items using the same "Spider" of scrapy project with different config.
