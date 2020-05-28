@@ -19,3 +19,4 @@
 Other features:
 * add target field to spider, and config multi items using the same "Spider" of scrapy project with different config.
 * spider settings inheriting, owner can config a project level settings, spider can inherit or override settings.
+* spider plugin, a third-party library and a bunch of settings can be applied together, to provide some additional function such as file downloading and storing, or spider state sharing between runs.
