@@ -18,3 +18,4 @@
 
 Other features:
 * add target field to spider, and config multi items using the same "Spider" of scrapy project with different config.
+* spider settings inheriting, owner can config a project level settings, spider can inherit or override settings.
